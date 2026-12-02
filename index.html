@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07111f">
+
+  <title>AutoMax | One Platform. Every Possibility.</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+  <!-- SPLASH SCREEN -->
+  <section id="splash" class="screen">
+    <div class="logo">A<span>utoMax</span></div>
+    <p>One Platform. Every Possibility.</p>
+    <div class="loader"></div>
+  </section>
+
+  <!-- LOGIN AND SIGNUP -->
+  <section id="auth" class="screen hidden">
+    <div class="auth-box">
+
+      <h1>Welcome to <span>AutoMax</span></h1>
+      <p>Manage. Automate. Grow.</p>
+
+      <div class="tabs">
+        <button id="loginTab" class="active">Login</button>
+        <button id="signupTab">Sign Up</button>
+      </div>
+
+      <form id="authForm">
+
+        <div id="nameField" class="hidden">
+          <label>Full Name</label>
+          <input id="name" type="text" placeholder="Your name">
+        </div>
+
+        <label>Email</label>
+        <input id="email" type="email" required placeholder="Email address">
+
+        <label>Password</label>
+        <input id="password" type="password" required minlength="6" placeholder="Password">
+
+        <button type="submit" class="primary" id="authButton">
+          Login
+        </button>
+
+        <p id="authMessage"></p>
+
+      </form>
+    </div>
+  </section>
+
+  <!-- INDUSTRY SELECTION -->
+  <section id="industry" class="screen hidden">
+
+    <div class="industry-box">
+
+      <h1>Choose Your Industry</h1>
+      <p>Which field do you work in?</p>
+
+      <div class="industry-grid">
+
+        <button class="industry" data-industry="Manufacturing">🏭 Manufacturing</button>
+        <button class="industry" data-industry="Business">🏢 Business</button>
+        <button class="industry" data-industry="Healthcare">🏥 Healthcare</button>
+        <button class="industry" data-industry="Education">🎓 Education</button>
+        <button class="industry" data-industry="Retail">🛍️ Retail</button>
+        <button class="industry" data-industry="Logistics">🚚 Logistics</button>
+        <button class="industry" data-industry="Services">🛠️ Services</button>
+        <button class="industry" data-industry="Agriculture">🌱 Agriculture</button>
+
+      </div>
+
+      <label>Your Profession</label>
+      <input id="profession" placeholder="e.g. Business owner">
+
+      <button id="continueButton" class="primary">
+        Continue
+      </button>
+
+      <p id="industryMessage"></p>
+
+    </div>
+  </section>
+
+  <!-- MAIN APPLICATION -->
+  <section id="dashboard" class="hidden">
+
+    <header class="topbar">
+      <div class="logo">Auto<span>Max</span></div>
+      <div>
+        <span id="userName"></span>
+        <button id="logoutButton">Logout</button>
+      </div>
+    </header>
+
+    <div class="layout">
+
+      <aside class="sidebar">
+        <button data-page="overview">Overview</button>
+        <button data-page="tasks">Tasks</button>
+        <button data-page="automations">Automations</button>
+        <button data-page="activity">Activity</button>
+        <button data-page="settings">Settings</button>
+      </aside>
+
+      <main id="mainContent">
+
+      </main>
+
+    </div>
+
+  </section>
+
+  <!-- MODAL -->
+  <div id="modal" class="modal hidden"></div>
+
+  <div id="toast"></div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>
