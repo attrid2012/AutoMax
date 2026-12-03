@@ -1,4 +1,4 @@
-let currentUser = null;
+flet currentUser = null;
 let currentProfile = null;
 let selectedIndustry = "";
 let currentPage = "overview";
@@ -60,7 +60,35 @@ $("authForm").onsubmit = async e => {
   const password = $("password").value;
 
   try {
-    if (mode === "signup") {
+   if (mode === "signup") {
+    const name = $("name").value.trim();
+
+    if (!name) {
+        throw new Error("Please enter your full name.");
+    }
+
+    const { data, error } = await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: {
+            data: { full_name: name }
+        }
+    });
+
+    if (error) throw error;
+
+    if (!data.session) {
+        message(
+            "authMessage",
+            "Registration successful! Confirm your email, then return and log in."
+        );
+        return;
+    }
+
+    currentUser = data.user;
+
+    await openWorkspace();
+}
       const name = $("name").value.trim();
 
       if (!name) throw new Error("Enter your name.");
